@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PixelCreator">
+    <title>Pixel Character Creator 2D</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Top Toolbar -->
+        <header id="top-bar">
+            <div class="top-left">
+                <button id="btn-menu" class="icon-btn" title="Menü">☰</button>
+                <h1>Pixel Creator</h1>
+            </div>
+            <div class="top-center">
+                <button id="btn-undo" class="icon-btn" title="Rückgängig">↩</button>
+                <button id="btn-redo" class="icon-btn" title="Wiederholen">↪</button>
+                <span id="zoom-display">8x</span>
+                <button id="btn-zoom-in" class="icon-btn" title="Zoom +">🔍+</button>
+                <button id="btn-zoom-out" class="icon-btn" title="Zoom -">🔍-</button>
+                <button id="btn-grid" class="icon-btn active" title="Raster">▦</button>
+            </div>
+            <div class="top-right">
+                <button id="btn-preview" class="icon-btn" title="Vorschau">👁</button>
+                <button id="btn-export" class="icon-btn" title="Export">💾</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-area">
+            <!-- Left Tool Panel -->
+            <aside id="tool-panel">
+                <div class="tool-group">
+                    <button class="tool-btn active" data-tool="pencil" title="Stift">✏️</button>
+                    <button class="tool-btn" data-tool="eraser" title="Radierer">🧹</button>
+                    <button class="tool-btn" data-tool="bucket" title="Füllen">🪣</button>
+                    <button class="tool-btn" data-tool="line" title="Linie">📏</button>
+                    <button class="tool-btn" data-tool="rect" title="Rechteck">⬜</button>
+                    <button class="tool-btn" data-tool="circle" title="Kreis">⭕</button>
+                    <button class="tool-btn" data-tool="select" title="Auswahl">✂️</button>
+                    <button class="tool-btn" data-tool="move" title="Verschieben">✋</button>
+                    <button class="tool-btn" data-tool="eyedropper" title="Pipette">💧</button>
+                    <button class="tool-btn" data-tool="mirror" title="Spiegel">🪞</button>
+                </div>
+                <div class="tool-group">
+                    <label class="tool-label">Größe</label>
+                    <div class="brush-sizes">
+                        <button class="brush-size-btn active" data-size="1">1</button>
+                        <button class="brush-size-btn" data-size="2">2</button>
+                        <button class="brush-size-btn" data-size="3">3</button>
+                        <button class="brush-size-btn" data-size="4">4</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <div id="canvas-container">
+                <canvas id="main-canvas"></canvas>
+                <canvas id="overlay-canvas"></canvas>
+                <canvas id="grid-canvas"></canvas>
+            </div>
+
+            <!-- Right Panel: Color & Layers -->
+            <aside id="right-panel">
+                <!-- Color Picker -->
+                <div id="color-section">
+                    <div id="color-preview-box">
+                        <div id="color-primary" title="Primärfarbe"></div>
+                        <div id="color-secondary" title="Sekundärfarbe"></div>
+                        <button id="btn-swap-colors" title="Farben tauschen">⇄</button>
+                    </div>
+                    <input type="color" id="color-picker" value="#000000">
+                    <input type="range" id="alpha-slider" min="0" max="255" value="255" title="Deckkraft">
+                    <div id="palette"></div>
+                    <button id="btn-add-color" class="small-btn" title="Farbe zur Palette">+ Farbe</button>
+                </div>
+
+                <!-- Layers -->
+                <div id="layers-section">
+                    <div class="section-header">
+                        <span>Ebenen</span>
+                        <div>
+                            <button id="btn-add-layer" class="small-btn" title="Ebene hinzufügen">+</button>
+                            <button id="btn-delete-layer" class="small-btn" title="Ebene löschen">🗑</button>
+                            <button id="btn-merge-layer" class="small-btn" title="Nach unten zusammenfügen">⤓</button>
+                        </div>
+                    </div>
+                    <div id="layers-list"></div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Bottom Panel: Animation Timeline -->
+        <footer id="timeline-panel">
+            <div id="timeline-controls">
+                <button id="btn-play" class="icon-btn" title="Abspielen">▶</button>
+                <button id="btn-stop" class="icon-btn" title="Stop">⏹</button>
+                <label>FPS:</label>
+                <input type="number" id="fps-input" value="8" min="1" max="60">
+                <button id="btn-onion" class="icon-btn" title="Onion Skinning">🧅</button>
+                <span id="frame-counter">1/1</span>
+            </div>
+            <div id="timeline-frames">
+                <div id="frames-container"></div>
+                <button id="btn-add-frame" class="timeline-add-btn" title="Frame hinzufügen">+ Frame</button>
+            </div>
+            <div id="timeline-actions">
+                <button id="btn-dup-frame" class="small-btn" title="Frame duplizieren">📋</button>
+                <button id="btn-del-frame" class="small-btn" title="Frame löschen">🗑</button>
+            </div>
+        </footer>
+
+        <!-- Preview Window (overlay) -->
+        <div id="preview-window" class="hidden">
+            <div id="preview-header">
+                <span>Vorschau</span>
+                <div>
+                    <select id="preview-scale">
+                        <option value="1">1x</option>
+                        <option value="2">2x</option>
+                        <option value="4" selected>4x</option>
+                        <option value="8">8x</option>
+                    </select>
+                    <button id="btn-close-preview" class="icon-btn">✕</button>
+                </div>
+            </div>
+            <canvas id="preview-canvas"></canvas>
+        </div>
+
+        <!-- Menu Overlay -->
+        <div id="menu-overlay" class="hidden">
+            <div id="menu-content">
+                <h2>Menü</h2>
+                <button id="btn-new" class="menu-btn">Neu erstellen</button>
+                <button id="btn-save-project" class="menu-btn">Projekt speichern</button>
+                <button id="btn-load-project" class="menu-btn">Projekt laden</button>
+                <hr>
+                <button id="btn-export-png" class="menu-btn">Als PNG exportieren</button>
+                <button id="btn-export-sprite" class="menu-btn">Spritesheet exportieren</button>
+                <button id="btn-export-gif" class="menu-btn">Als GIF exportieren</button>
+                <hr>
+                <div class="menu-group">
+                    <label>Canvas-Größe:</label>
+                    <div class="canvas-size-presets">
+                        <button class="size-preset" data-w="16" data-h="16">16×16</button>
+                        <button class="size-preset" data-w="32" data-h="32">32×32</button>
+                        <button class="size-preset active" data-w="64" data-h="64">64×64</button>
+                        <button class="size-preset" data-w="128" data-h="128">128×128</button>
+                    </div>
+                    <div class="custom-size">
+                        <input type="number" id="custom-width" placeholder="B" min="1" max="512" value="64">
+                        <span>×</span>
+                        <input type="number" id="custom-height" placeholder="H" min="1" max="512" value="64">
+                        <button id="btn-apply-size" class="small-btn">OK</button>
+                    </div>
+                </div>
+                <hr>
+                <button id="btn-close-menu" class="menu-btn">Schließen</button>
+            </div>
+        </div>
+
+        <!-- Export Dialog -->
+        <div id="export-dialog" class="hidden">
+            <div id="export-content">
+                <h2>Export</h2>
+                <canvas id="export-preview-canvas"></canvas>
+                <div id="export-options">
+                    <label>Skalierung:
+                        <select id="export-scale">
+                            <option value="1">1x</option>
+                            <option value="2">2x</option>
+                            <option value="4">4x</option>
+                            <option value="8">8x</option>
+                            <option value="16">16x</option>
+                        </select>
+                    </label>
+                </div>
+                <div id="export-buttons">
+                    <button id="btn-do-export" class="menu-btn">Herunterladen</button>
+                    <button id="btn-cancel-export" class="menu-btn">Abbrechen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Project Dialog -->
+        <div id="new-dialog" class="hidden">
+            <div id="new-content">
+                <h2>Neues Projekt</h2>
+                <div class="new-templates">
+                    <button class="template-btn" data-w="16" data-h="16">
+                        <span class="template-icon">🧑</span>
+                        <span>16×16 Tiny</span>
+                    </button>
+                    <button class="template-btn" data-w="32" data-h="32">
+                        <span class="template-icon">🧙</span>
+                        <span>32×32 Standard</span>
+                    </button>
+                    <button class="template-btn active" data-w="64" data-h="64">
+                        <span class="template-icon">🦸</span>
+                        <span>64×64 Detailed</span>
+                    </button>
+                    <button class="template-btn" data-w="128" data-h="128">
+                        <span class="template-icon">🐉</span>
+                        <span>128×128 Large</span>
+                    </button>
+                </div>
+                <div class="new-custom">
+                    <input type="number" id="new-width" value="64" min="1" max="512">
+                    <span>×</span>
+                    <input type="number" id="new-height" value="64" min="1" max="512">
+                </div>
+                <div class="new-actions">
+                    <button id="btn-create-new" class="menu-btn">Erstellen</button>
+                    <button id="btn-cancel-new" class="menu-btn">Abbrechen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="file-input" accept=".json,.pixelcreator" style="display:none">
+
+    <script src="js/utils.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/layer.js"></script>
+    <script src="js/drawing.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+services:
+  character-creator:
+    build: .
+    container_name: pixel-character-creator
+    ports:
+      - "8080:80"
+    restart: unless-stopped
