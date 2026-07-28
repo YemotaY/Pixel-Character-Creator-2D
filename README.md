@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎨 Pixel Character Creator 2D
+# Pixel Character Creator 2D
 
 **Ein browserbasiertes Pixel-Art-Tool zum Zeichnen, Animieren und Exportieren von 2D-Charakteren.**
 
@@ -19,64 +19,64 @@
 
 ---
 
-## ✨ Features
+## Features
 
 ### Zeichenwerkzeuge
-- ✏️ **Stift** — Pixel-genaues Zeichnen mit einstellbarer Brush-Größe (1–4px)
-- 🧹 **Radierer** — Pixel löschen
-- 🪣 **Fülleimer** — Flood-Fill-Algorithmus
-- 📏 **Linie** — Bresenham-Linien in Echtzeit
-- ⬜ **Rechteck** — Pixel-perfekte Rechtecke
-- ⭕ **Kreis** — Bresenham-Kreise
-- ✂️ **Auswahl** — Bereich auswählen
-- ✋ **Verschieben** — Canvas verschieben (Pan)
-- 💧 **Pipette** — Farbe aufnehmen
-- 🪞 **Spiegel-Modus** — Symmetrisches Zeichnen entlang der Y-Achse
+- **Stift** — Pixel-genaues Zeichnen mit einstellbarer Brush-Größe (1–4px)
+- **Radierer** — Pixel löschen
+- **Fülleimer** — Flood-Fill-Algorithmus
+- **Linie** — Bresenham-Linien in Echtzeit
+- **Rechteck** — Pixel-perfekte Rechtecke
+- **Kreis** — Bresenham-Kreise
+- **Auswahl** — Bereich auswählen
+- **Verschieben** — Canvas verschieben (Pan)
+- **Pipette** — Farbe aufnehmen
+- **Spiegel-Modus** — Symmetrisches Zeichnen entlang der Y-Achse
 
 ### Farbsystem
-- 🎨 Integrierter Color-Picker mit Alpha/Deckkraft-Regler
-- 🎯 Primär- & Sekundärfarbe mit Schnellwechsel (`X`)
-- 📋 30+ vordefinierte Pixel-Art-Farben
-- ➕ Eigene Farben zur Palette hinzufügen
-- 🖱️ Rechtsklick zum Entfernen von Palettenfarben
+- Integrierter Color-Picker mit Alpha/Deckkraft-Regler
+- Primär- & Sekundärfarbe mit Schnellwechsel (`X`)
+- 30+ vordefinierte Pixel-Art-Farben
+- Eigene Farben zur Palette hinzufügen
+- Rechtsklick zum Entfernen von Palettenfarben
 
 ### Ebenen-System
-- 📚 Unbegrenzte Ebenen pro Frame
-- 👁️ Sichtbarkeit ein/ausschalten
-- 🔆 Deckkraft pro Ebene (0–100%)
-- ⤓ Ebenen zusammenfügen (Merge Down)
-- 🔀 Ebenen-Reihenfolge anpassbar
+- Unbegrenzte Ebenen pro Frame
+- Sichtbarkeit ein/ausschalten
+- Deckkraft pro Ebene (0–100%)
+- Ebenen zusammenfügen (Merge Down)
+- Ebenen-Reihenfolge anpassbar
 
 ### Animation
-- 🎬 Frame-basierte Timeline
-- ▶️ Echtzeit-Vorschau mit einstellbaren FPS (1–60)
-- 📋 Frames duplizieren
-- 🧅 **Onion Skinning** — Vorherige/nächste Frames halbtransparent anzeigen
-- 🔄 Loop-Wiedergabe
+- Frame-basierte Timeline
+- Echtzeit-Vorschau mit einstellbaren FPS (1–60)
+- Frames duplizieren
+- **Onion Skinning** — Vorherige/nächste Frames halbtransparent anzeigen
+- Loop-Wiedergabe
 
 ### Export & Projekte
-- 📸 **PNG Export** — Einzelframe mit wählbarer Skalierung (1x–16x)
-- 🎞️ **Spritesheet** — Alle Frames als Spritesheet-Atlas
-- 🎞️ **Animiertes GIF** — Komplette Animation als GIF (eigener Encoder, keine Library)
-- 💾 **Projekt speichern/laden** — JSON-Format, alle Frames + Ebenen + Palette
+- **PNG Export** — Einzelframe mit wählbarer Skalierung (1x–16x)
+- **Spritesheet** — Alle Frames als Spritesheet-Atlas
+- **Animiertes GIF** — Komplette Animation als GIF (eigener Encoder, keine Library)
+- **Projekt speichern/laden** — JSON-Format, alle Frames + Ebenen + Palette
 
 ### iPad & Touch
-- 🖊️ **Apple Pencil** — Volle Pointer-Events-Unterstützung mit Druckempfindlichkeit
-- 🤏 **Pinch-to-Zoom** — Zwei-Finger-Zoom auf Touch-Geräten
-- 📱 **Responsive UI** — Angepasst für iPad-Bildschirmgrößen
-- 🚫 Kein ungewolltes Scrolling oder Zooming des Browsers
+- **Apple Pencil** — Volle Pointer-Events-Unterstützung mit Druckempfindlichkeit
+- **Pinch-to-Zoom** — Zwei-Finger-Zoom auf Touch-Geräten
+- **Responsive UI** — Angepasst für iPad-Bildschirmgrößen
+- Kein ungewolltes Scrolling oder Zooming des Browsers
 
 ### Sonstiges
-- ↩️ **Undo/Redo** — 50 Schritte History
-- 🔍 **Zoom** — 1x bis 32x, Mausrad oder Pinch
-- ▦ **Pixel-Grid** — Ein-/ausschaltbar, automatisch ab 4x Zoom
-- 🖼️ **Live-Vorschau** — Schwebendes Vorschau-Fenster mit skalierbarer Ansicht
-- 📐 **Canvas-Größen** — 16×16, 32×32, 64×64, 128×128 oder frei wählbar (bis 512×512)
-- ⌨️ **Tastaturkürzel** — Vollständige Shortcut-Unterstützung
+- **Undo/Redo** — 50 Schritte History
+- **Zoom** — 1x bis 32x, Mausrad oder Pinch
+- **Pixel-Grid** — Ein-/ausschaltbar, automatisch ab 4x Zoom
+- **Live-Vorschau** — Schwebendes Vorschau-Fenster mit skalierbarer Ansicht
+- **Canvas-Größen** — 16×16, 32×32, 64×64, 128×128 oder frei wählbar (bis 512×512)
+- **Tastaturkürzel** — Vollständige Shortcut-Unterstützung
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Voraussetzungen
 
@@ -92,7 +92,7 @@ cd pixel-character-creator-2d
 # Container starten
 docker compose up -d
 
-# 🎉 Öffne http://localhost:8080
+# Öffne http://localhost:8080
 ```
 
 ### Stoppen
@@ -116,11 +116,11 @@ docker compose up -d --build
 3. **Safari öffnen**: `http://<SERVER-IP>:8080` eingeben
 4. **Zum Home-Screen hinzufügen**: Teilen → "Zum Home-Bildschirm" für App-Feeling
 
-> 💡 **Tipp**: Die App unterstützt `apple-mobile-web-app-capable` — als Web-App auf dem Home-Screen läuft sie im Vollbild ohne Safari-UI.
+> **Tipp**: Die App unterstützt `apple-mobile-web-app-capable` — als Web-App auf dem Home-Screen läuft sie im Vollbild ohne Safari-UI.
 
 ---
 
-## ⌨️ Tastaturkürzel
+## Tastaturkürzel
 
 | Taste | Aktion |
 |-------|--------|
@@ -141,7 +141,7 @@ docker compose up -d --build
 
 ---
 
-## 🏗️ Architektur
+## Architektur
 
 Siehe [ARCHITECTURE.md](docs/ARCHITECTURE.md) für die vollständige technische Dokumentation.
 
@@ -185,16 +185,16 @@ pixel-character-creator-2d/
 
 ### Design-Prinzipien
 
-- **🚫 Keine Dependencies** — Kein npm, kein Webpack, kein Framework
-- **📦 Self-Contained** — Alles in einem Docker-Container
-- **🎯 Pixel-Perfect** — `image-rendering: pixelated` überall
-- **📱 Touch-First** — Pointer Events API für Stylus + Touch + Maus
-- **⚡ Performant** — `requestAnimationFrame`, minimale DOM-Updates
-- **🔒 Privacy** — Alles lokal, keine externen Requests
+- **Keine Dependencies** — Kein npm, kein Webpack, kein Framework
+- **Self-Contained** — Alles in einem Docker-Container
+- **Pixel-Perfect** — `image-rendering: pixelated` überall
+- **Touch-First** — Pointer Events API für Stylus + Touch + Maus
+- **Performant** — `requestAnimationFrame`, minimale DOM-Updates
+- **Privacy** — Alles lokal, keine externen Requests
 
 ---
 
-## 🎮 Nutzung
+## Nutzung
 
 ### Neues Projekt erstellen
 
@@ -221,7 +221,7 @@ pixel-character-creator-2d/
 
 ### Exportieren
 
-- **Einzelbild**: 💾 Export-Button → Skalierung wählen → Herunterladen
+- **Einzelbild**: Export-Button → Skalierung wählen → Herunterladen
 - **Spritesheet**: ☰ Menü → Spritesheet exportieren
 - **Animation**: ☰ Menü → Als GIF exportieren
 - **Projekt sichern**: ☰ Menü → Projekt speichern (JSON)
@@ -257,7 +257,7 @@ cd src && php -S localhost:8080
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Beiträge sind willkommen! Siehe [CONTRIBUTING.md](CONTRIBUTING.md) für Details.
 
@@ -275,12 +275,12 @@ docker compose up -d
 # Neu bauen
 docker compose up -d --build
 
-# PR erstellen 🚀
+# PR erstellen 
 ```
 
 ---
 
-## 📋 Roadmap
+## Roadmap
 
 - [ ] Touch-Gesten für Ebenen-Neuordnung (Drag & Drop)
 - [ ] Benutzerdefinierte Paletten importieren/exportieren (`.gpl`, `.ase`)
@@ -294,13 +294,13 @@ docker compose up -d --build
 
 ---
 
-## 📄 Lizenz
+## Lizenz
 
 Dieses Projekt ist unter der [MIT License](LICENSE) lizenziert — frei für private und kommerzielle Nutzung.
 
 ---
 
-## 🙏 Danksagung
+## Danksagung
 
 - Inspiriert von Tools wie [Aseprite](https://www.aseprite.org/), [Piskel](https://www.piskelapp.com/) und [Lospec](https://lospec.com/)
 - GIF89a-Encoder basiert auf der [GIF-Spezifikation](https://www.w3.org/Graphics/GIF/spec-gif89a.txt)
